@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121141-42FE-hanna-a338632-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$, and for $j,r\\geq 0$ define its finite continued-fraction truncations by\n$$\nT_{j,0}(A)=A(x),\\qquad\nT_{j,r+1}(A)=A(x)-\\frac{(2j+1)x}{T_{j+1,r}(A)}.\n$$\nThe defining equation for OEIS A338632 requires $T_{0,r}(A)$ to converge coefficientwise to $1$. For every $n\\geq 0$ there must be an $R\\geq 0$ such that $[x^n]T_{0,r}(A)=[x^n]1$ for every $r\\geq R$.\n\nShow that such an $A$ exists and that for every such $A$ and every $n\\geq 2$, the ordinary coefficient $a(n)=[x^n]A(x)$ is an integer satisfying\n$$\na(n)\\equiv 2\\pmod{4}.\n$$",
+          "title": "Hanna’s modulo 4 congruence conjecture for OEIS A338632",
+          "value": "The congruence determines the residue modulo 4 of every coefficient from degree two on, even though the continued fraction has an unbounded sequence of odd numerators."
+        },
+        "zh": {
+          "statement": "对于 $A(x)\\in\\mathbb{Q}[[x]]$，用下式定义其有限连分数截断，其中 $j,r\\geq 0$。\n$$\nT_{j,0}(A)=A(x),\\qquad\nT_{j,r+1}(A)=A(x)-\\frac{(2j+1)x}{T_{j+1,r}(A)}.\n$$\nOEIS A338632 的定义方程要求 $T_{0,r}(A)$ 逐系数收敛到 $1$。具体来说，对每个 $n\\geq 0$，都存在 $R\\geq 0$，使每个 $r\\geq R$ 都满足 $[x^n]T_{0,r}(A)=[x^n]1$。\n\n证明这样的 $A$ 存在，并且对每个这样的 $A$ 和每个 $n\\geq 2$，普通生成函数的系数 $a(n)=[x^n]A(x)$ 都是整数，且\n$$\na(n)\\equiv 2\\pmod{4}.\n$$",
+          "title": "Hanna 关于 OEIS A338632 的模 4 同余猜想",
+          "value": "虽然连分数的分子由不断增大的奇数乘以 $x$ 构成，这条同余确定了从二次项起每个系数除以 4 的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A338632, FORMULA, first line, “a(n) = 2 (mod 4) for n > 1 (conjecture).” The sequence description gives the continued-fraction equation and OFFSET starts the indexing at 0.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna’s OEIS A338632 records the modulo 4 conjecture. The fixed TrureTuring theorem D5.S1.Recurrence.Invariants.HannaA338632.result proves existence of a series satisfying the stated truncation condition and the integer residue at every eligible index.",
+        "revision": "65634995340552c2dc5b3cf2d400a5ec501b3d1d",
+        "sha256": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c"
+      },
+      "state": "preparing",
+      "target_digest": "d9e09e52894049a78870b856883a2ac68c0b696c5cb62fd4de85fb25f979a091"
+    }
+  }
 }
