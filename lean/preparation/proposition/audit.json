@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index j=0 starts with numerator x. Depth r=0 is explicitly the base case.",
+      "clause": "rational-tail",
+      "conclusion": "Depth zero returns A. At successor depth subtract the odd numerator times the inverse of the next-level tail at the previous depth.",
+      "definitions": "The tail is a rational formal series. Scalar multiplication of X gives the odd numerator (2j+1)x.",
+      "dependencies": "Mathlib provides PowerSeries, X, rational scalar multiplication, subtraction and formal inverse.",
+      "hypotheses": "For any series satisfying the equation, the constant term is one and the formal denominators are units.",
+      "nonvacuity": "The recursion defines all finite tails. A separate existential conjunct supplies a series solving the equation.",
+      "quantifiers": "The recursion is defined for each rational series A and both natural numbers j and r.",
+      "scope_and_credit": "OEIS sequence description and EXAMPLE give the odd-numerator fraction. TrureTuring records the precise finite-tail convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included and tests against the constant coefficient one. The threshold includes r=R.",
+      "clause": "coefficientwise-equation",
+      "conclusion": "At every sufficiently large depth the selected coefficient of the outer tail is exactly the corresponding coefficient of one.",
+      "definitions": "The compared series are the outer tail at level zero and the constant rational power series one.",
+      "dependencies": "This clause uses the locally defined tail and Mathlib ordinary coefficient extraction.",
+      "hypotheses": "A candidate must satisfy eventual exact equality at each coefficient. There is no analytic convergence condition.",
+      "nonvacuity": "The target also demands a witness of this predicate. The threshold may depend on n and there is no finite-degree bound.",
+      "quantifiers": "For every natural n, choose a natural R and require the coefficient equality at each natural depth r at least R.",
+      "scope_and_credit": "OEIS supplies the equation to one. The fixed TrureTuring archive specifies the meaning of its coefficientwise limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base tail is A. Degree zero of the constant series one agrees with degree zero of the relevant outer tails.",
+      "clause": "normalization-and-units",
+      "conclusion": "All tails of a satisfying A have constant coefficient one and are units, so the divisions in the manuscript are defined.",
+      "definitions": "The term subtracted in every positive-depth tail has factor X. All tails therefore share the constant coefficient of A.",
+      "dependencies": "The frozen target uses the formal inverse in Mathlib. The fixed upstream gf_const records the derived normalization.",
+      "hypotheses": "A(0)=1 is derived from the defining equation. The target has no separate normalization or integrality premise.",
+      "nonvacuity": "The existence conjunct supplies a solution and the degree-zero argument supplies normalization for that witness.",
+      "quantifiers": "For every satisfying A, specialize the predicate to n=0 and take any depth meeting the resulting threshold.",
+      "scope_and_credit": "The constant term agrees with Hanna’s displayed EXAMPLE. The unit property follows from the stated formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness satisfies the equation also in degrees zero and one, where the residue conclusion does not apply.",
+      "clause": "existence",
+      "conclusion": "The target explicitly requires a series realizing the ordinary generating function presupposed by the OEIS entry.",
+      "definitions": "The witness is a rational formal series satisfying hannaA338632IsGF for the finite-tail equation.",
+      "dependencies": "Only the local generating-series predicate is used in this conjunct. The fixed proof supplies the witness via gf_sol.",
+      "hypotheses": "The witness must satisfy the defining equation. No integrality or positivity condition is imposed in advance.",
+      "nonvacuity": "Existence prevents the universal residue assertion from being true merely because the relation has no solutions.",
+      "quantifiers": "The first conjunct asserts existence independently of the following universal assertion about solutions.",
+      "scope_and_credit": "Existence makes explicit what the entry presupposes when it defines the sequence by the continued fraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For natural indices the original n>1 is equivalent to n≥2, including degree two and excluding degrees zero and one.",
+      "clause": "coefficient-range",
+      "conclusion": "The residue obligation applies at every eligible coefficient of every satisfying series, without an upper bound.",
+      "definitions": "The symbol a(n) is the ordinary coefficient coeff n A with zero-based indexing and no factorial scaling.",
+      "dependencies": "The clause uses the defined generating-series predicate and natural-number order. No modulo-three hypothesis appears.",
+      "hypotheses": "The only conditions here are the generating-series predicate and the lower bound 2 ≤ n.",
+      "nonvacuity": "The existence conjunct supplies a solution and n=2 is eligible. Fixed upstream gf_unique identifies all solutions.",
+      "quantifiers": "The statement quantifies over every rational series solving the equation and every natural n at least two.",
+      "scope_and_credit": "Hanna supplies the source range and zero-based coefficient convention. TrureTuring records uniqueness for the formal convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint is degree two. Since the modulus is positive, the canonical remainder for this congruence is two.",
+      "clause": "integer-residue",
+      "conclusion": "The coefficient is the rational image of an integer with residue exactly two modulo four, in the positive direction.",
+      "definitions": "The equality views the integer m as a rational number because coeff n A is rational. Integer remainder modulo four encodes the congruence.",
+      "dependencies": "The target uses Mathlib coefficient extraction and integer remainder. The fixed public result proves the entire claim.",
+      "hypotheses": "Integers are required as witnesses in the conclusion. The input series is rational and needs no integrality assumption.",
+      "nonvacuity": "The existence conjunct makes the universal conclusion nonvacuous and the residue must be witnessed at each eligible degree.",
+      "quantifiers": "Every eligible pair A and n has an integer witness m for both coefficient equality and the residue condition.",
+      "scope_and_credit": "The first FORMULA line in Paul D. Hanna’s entry is the original conjecture. The complete Lean proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69ce1a62f5ee01d25ccba266ad8ecf0b8adf35c71a2f5fc0d214e2a2a9df55b9",
+  "repository": "lean4human/L4H-20261210-121141-42FE-hanna-a338632-mod-four",
+  "reviewer_operation": "site-review-7FtDjFrInl1HPZTmrFbjZTu32fFrQZNb6AR45XnY_TE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked OEIS A338632 FORMULA line 1, its continued-fraction definition, zero-based offset and initial terms against the frozen README and Target.lean. The six paired clauses cover the finite recursion, coefficientwise equation with its quantifier order, derived normalization and units, existence, the universal scope and degree range, and the integer residue. Upstream uniqueness identifies the formal solution for this truncation convention. The neighboring modulo-three assertions are separately located and have different conclusions.",
+  "source_digest": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c",
+  "target_id": "proposition"
+}
