@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$, and for $j,r\\geq 0$ define its finite continued-fraction truncations by\n$$\nT_{j,0}(A)=A(x),\\qquad\nT_{j,r+1}(A)=A(x)-\\frac{(2j+1)x}{T_{j+1,r}(A)}.\n$$",
+      "id": "rational-tail",
+      "lean_fragment": "noncomputable def hannaA338632Tail (A : PowerSeries ℚ) : ℕ → ℕ → PowerSeries ℚ\n  | _, 0 => A\n  | j, r + 1 => A - ((2 * j + 1 : ℚ) • X) * (hannaA338632Tail A (j + 1) r)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining equation for OEIS A338632 requires $T_{0,r}(A)$ to converge coefficientwise to $1$. For every $n\\geq 0$ there must be an $R\\geq 0$ such that $[x^n]T_{0,r}(A)=[x^n]1$ for every $r\\geq R$.",
+      "id": "coefficientwise-equation",
+      "lean_fragment": "def hannaA338632IsGF (A : PowerSeries ℚ) : Prop :=\n  ∀ n : ℕ, ∃ R : ℕ, ∀ r : ℕ, R ≤ r → coeff n (hannaA338632Tail A 0 r) = coeff n (1 : PowerSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices and depths are nonnegative integers. Division in the truncations uses formal power-series inversion. The degree-zero condition forces $A(0)=1$, so the denominators of a series satisfying the equation are units.",
+      "id": "normalization-and-units",
+      "lean_fragment": "noncomputable def hannaA338632Tail (A : PowerSeries ℚ) : ℕ → ℕ → PowerSeries ℚ\n  | _, 0 => A\n  | j, r + 1 => A - ((2 * j + 1 : ℚ) • X) * (hannaA338632Tail A (j + 1) r)⁻¹\n\ndef hannaA338632IsGF (A : PowerSeries ℚ) : Prop :=\n  ∀ n : ℕ, ∃ R : ℕ, ∀ r : ℕ, R ≤ r → coeff n (hannaA338632Tail A 0 r) = coeff n (1 : PowerSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that such an $A$ exists and that for every such $A$",
+      "id": "existence",
+      "lean_fragment": "(∃ A, hannaA338632IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $A$ and every $n\\geq 2$, the ordinary coefficient $a(n)=[x^n]A(x)$ is an integer satisfying",
+      "id": "coefficient-range",
+      "lean_fragment": "∀ A, hannaA338632IsGF A → ∀ n : ℕ, 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the ordinary coefficient $a(n)=[x^n]A(x)$ is an integer satisfying\n$$\na(n)\\equiv 2\\pmod{4}.\n$$",
+      "id": "integer-residue",
+      "lean_fragment": "∃ m : ℤ, coeff n A = m ∧ m % 4 = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65634995340552c2dc5b3cf2d400a5ec501b3d1d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target explicitly states finite truncation, coefficientwise equality, existence, and integer residue. After admission the proof can cite the pinned TrureTuring result.",
+      "credit": "Paul D. Hanna is credited for OEIS A338632. FORMULA line 1 states the conjecture. The November 4, 2020 AUTHOR date belongs to the entry. TrureTuring supplies the complete fixed Lean proof.",
+      "motivation": "The conjecture fixes the residue from degree two onward for a generating function defined by a formal continued fraction with successive odd numerators.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$, and for $j,r\\geq 0$ define its finite continued-fraction truncations by\n$$\nT_{j,0}(A)=A(x),\\qquad\nT_{j,r+1}(A)=A(x)-\\frac{(2j+1)x}{T_{j+1,r}(A)}.\n$$\nThe defining equation for OEIS A338632 requires $T_{0,r}(A)$ to converge coefficientwise to $1$. For every $n\\geq 0$ there must be an $R\\geq 0$ such that $[x^n]T_{0,r}(A)=[x^n]1$ for every $r\\geq R$.\n\nShow that such an $A$ exists and that for every such $A$ and every $n\\geq 2$, the ordinary coefficient $a(n)=[x^n]A(x)$ is an integer satisfying\n$$\na(n)\\equiv 2\\pmod{4}.\n$$",
+      "title": "Hanna’s modulo 4 congruence conjecture for OEIS A338632"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确给出有限截断、逐系数等式、解的存在性及整数代表的同余。冻结目标准入后可引用 TrureTuring 的固定声明。",
+      "credit": "Paul D. Hanna 是 OEIS A338632 条目作者，FORMULA 第 1 条记载猜想。2020 年 11 月 4 日是条目作者栏的日期。固定版本的完整 Lean 解答归于 TrureTuring。",
+      "motivation": "这个猜想确定了由连续正奇数分子构成的形式连分数生成级数从二次项起每个系数的模四余数。",
+      "statement": "对于 $A(x)\\in\\mathbb{Q}[[x]]$，用下式定义其有限连分数截断，其中 $j,r\\geq 0$。\n$$\nT_{j,0}(A)=A(x),\\qquad\nT_{j,r+1}(A)=A(x)-\\frac{(2j+1)x}{T_{j+1,r}(A)}.\n$$\nOEIS A338632 的定义方程要求 $T_{0,r}(A)$ 逐系数收敛到 $1$。具体来说，对每个 $n\\geq 0$，都存在 $R\\geq 0$，使每个 $r\\geq R$ 都满足 $[x^n]T_{0,r}(A)=[x^n]1$。\n\n证明这样的 $A$ 存在，并且对每个这样的 $A$ 和每个 $n\\geq 2$，普通生成函数的系数 $a(n)=[x^n]A(x)$ 都是整数，且\n$$\na(n)\\equiv 2\\pmod{4}.\n$$",
+      "title": "Hanna 关于 OEIS A338632 的模 4 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121141-42FE-hanna-a338632-mod-four",
+  "review_scope": {
+    "boundary_cases": "Depth zero returns A. Coefficientwise stabilization includes degree zero. The residue conclusion begins at degree two in accordance with n>1 on natural indices.",
+    "correspondence": {
+      "conclusion": "A rational formal series satisfying the defining relation exists and each such series has, from degree two onward, integer coefficients with residue two modulo four.",
+      "correspondence": "The tail recursion and quantifier order correspond literally to the frozen target. The same integer whose rational cast equals the coefficient witnesses its residue.",
+      "definitions": "The rational tail begins at A. Its successor subtracts the odd numerator (2j+1)x times the inverse of the next-level tail. The predicate requires coefficientwise eventual equality of the outer tail to one.",
+      "hypotheses": "All indices and depths are natural numbers. Each universally quantified series satisfies the defining equation. Its degree-zero case implies A(0)=1 and ensures the denominators are units.",
+      "reviewer": "site-review-7FtDjFrInl1HPZTmrFbjZTu32fFrQZNb6AR45XnY_TE",
+      "scope": "The target covers FORMULA line 1 and the common defining equation. The two original modulo-three classifications and the archive’s separate modulo-three identity are distinct candidates.",
+      "source_statement": "OEIS A338632 FORMULA line 1 states that a(n) is congruent to 2 modulo 4 for n>1. The sequence description and EXAMPLE give the defining continued fraction. OFFSET starts indexing at zero."
+    },
+    "dependencies": "The target imports Mathlib for formal power series and arithmetic. The separate solution imports the fixed TrureTuring module and cites its public result.",
+    "domains": "The series has rational coefficients, the indices and depths are natural, and the congruence witness is an integer canonically cast to the rationals.",
+    "nonvacuity": "The first conjunct demands a witness. The fixed theorem supplies one and the upstream uniqueness theorem identifies every solution of the stated equation.",
+    "preparer": "site-publication-65634995340552c2dc5b3cf2d400a5ec501b3d1d",
+    "reviewer": "site-review-7FtDjFrInl1HPZTmrFbjZTu32fFrQZNb6AR45XnY_TE",
+    "source_sha256": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c",
+    "target_digest": "d9e09e52894049a78870b856883a2ac68c0b696c5cb62fd4de85fb25f979a091"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A338632, FORMULA, first line, “a(n) = 2 (mod 4) for n > 1 (conjecture).” The sequence description gives the continued-fraction equation and OFFSET starts the indexing at 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s OEIS A338632 records the modulo 4 conjecture. The fixed TrureTuring theorem D5.S1.Recurrence.Invariants.HannaA338632.result proves existence of a series satisfying the stated truncation condition and the integer residue at every eligible index.",
+    "revision": "65634995340552c2dc5b3cf2d400a5ec501b3d1d",
+    "sha256": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c"
+  },
+  "source_digest": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c",
+  "sources": {
+    "README.md": {
+      "sha256": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def hannaA338632Tail (A : PowerSeries ℚ) : ℕ → ℕ → PowerSeries ℚ\n  | _, 0 => A\n  | j, r + 1 => A - ((2 * j + 1 : ℚ) • X) * (hannaA338632Tail A (j + 1) r)⁻¹\n\ndef hannaA338632IsGF (A : PowerSeries ℚ) : Prop :=\n  ∀ n : ℕ, ∃ R : ℕ, ∀ r : ℕ, R ≤ r → coeff n (hannaA338632Tail A 0 r) = coeff n (1 : PowerSeries ℚ)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA338632IsGF A) ∧ ∀ A, hannaA338632IsGF A → ∀ n : ℕ, 2 ≤ n → ∃ m : ℤ, coeff n A = m ∧ m % 4 = 2\n",
+    "state": "preparing",
+    "target_digest": "d9e09e52894049a78870b856883a2ac68c0b696c5cb62fd4de85fb25f979a091"
+  },
+  "target_id": "proposition"
+}
