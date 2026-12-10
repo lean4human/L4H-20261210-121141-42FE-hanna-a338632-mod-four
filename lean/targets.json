@@ -24,6 +24,30 @@
           "value": "虽然连分数的分子由不断增大的奇数乘以 $x$ 构成，这条同余确定了从二次项起每个系数除以 4 的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Depth zero returns A. Coefficientwise stabilization includes degree zero. The residue conclusion begins at degree two in accordance with n>1 on natural indices.",
+        "correspondence": {
+          "conclusion": "A rational formal series satisfying the defining relation exists and each such series has, from degree two onward, integer coefficients with residue two modulo four.",
+          "correspondence": "The tail recursion and quantifier order correspond literally to the frozen target. The same integer whose rational cast equals the coefficient witnesses its residue.",
+          "definitions": "The rational tail begins at A. Its successor subtracts the odd numerator (2j+1)x times the inverse of the next-level tail. The predicate requires coefficientwise eventual equality of the outer tail to one.",
+          "hypotheses": "All indices and depths are natural numbers. Each universally quantified series satisfies the defining equation. Its degree-zero case implies A(0)=1 and ensures the denominators are units.",
+          "reviewer": "site-review-7FtDjFrInl1HPZTmrFbjZTu32fFrQZNb6AR45XnY_TE",
+          "scope": "The target covers FORMULA line 1 and the common defining equation. The two original modulo-three classifications and the archive’s separate modulo-three identity are distinct candidates.",
+          "source_statement": "OEIS A338632 FORMULA line 1 states that a(n) is congruent to 2 modulo 4 for n>1. The sequence description and EXAMPLE give the defining continued fraction. OFFSET starts indexing at zero."
+        },
+        "dependencies": "The target imports Mathlib for formal power series and arithmetic. The separate solution imports the fixed TrureTuring module and cites its public result.",
+        "domains": "The series has rational coefficients, the indices and depths are natural, and the congruence witness is an integer canonically cast to the rationals.",
+        "evidence": {
+          "audit_sha256": "57492349b6ce8b6284d645422a6481e8317433940896d5dd85671b2ec77c640a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69ce1a62f5ee01d25ccba266ad8ecf0b8adf35c71a2f5fc0d214e2a2a9df55b9"
+        },
+        "nonvacuity": "The first conjunct demands a witness. The fixed theorem supplies one and the upstream uniqueness theorem identifies every solution of the stated equation.",
+        "preparer": "site-publication-65634995340552c2dc5b3cf2d400a5ec501b3d1d",
+        "reviewer": "site-review-7FtDjFrInl1HPZTmrFbjZTu32fFrQZNb6AR45XnY_TE",
+        "source_sha256": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c",
+        "target_digest": "d9e09e52894049a78870b856883a2ac68c0b696c5cb62fd4de85fb25f979a091"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "65634995340552c2dc5b3cf2d400a5ec501b3d1d",
         "sha256": "fbb93676ca7f6ebe5ba16d6e288a944f6338340f025e8b44ca94f47cdb634b1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9e09e52894049a78870b856883a2ac68c0b696c5cb62fd4de85fb25f979a091"
     }
   }
